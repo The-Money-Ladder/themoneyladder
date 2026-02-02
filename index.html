@@ -8,8 +8,9 @@
       // This placeholder will be replaced by the automated workflow
       const version = '__COMMIT_HASH__'; 
 
-      const redirectUrl = `${window.location.origin}${window.location.pathname}${gameFilename}?v=${version}`;
-      window.location.replace(redirectUrl);
+      const redirectUrl = new URL(gameFilename, window.location.href);
+      redirectUrl.searchParams.set('v', version);
+      window.location.replace(redirectUrl.toString());
     </script>
   </head>
   <body>
